@@ -1,0 +1,102 @@
+index.html 
+
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kart Oyunu: Giriş</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script> <script>
+        // ============== V A C İ B ! ==============
+        // BURAYA SİZİN FIREBASE KONSOLDAN KOPYALADIĞINIZ KODU YAPIŞDIRIN
+        const firebaseConfig = {
+  apiKey: "AIzaSyBWQOSBk1CoGifTQfNi-bj908e6tCVNg7Y", // Sizin Açarınız
+  authDomain: "kart-oyunu-b3396.firebaseapp.com",
+  projectId: "kart-oyunu-b3396",
+  storageBucket: "kart-oyunu-b3396.firebasestorage.app",
+  messagingSenderId: "261328517881",
+  appId: "1:261328517881:web:25f45de0d66ce9c1b78028",
+  measurementId: "G-9TYQ8ME3MY"
+};
+
+        // ==========================================
+
+        // Firebase-i başla
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore(); // Firestore açarı
+    </script>
+</head>
+<body>
+
+    <div class="login-container" id="loginContainer"> <header>
+            <h1 style="color: #f1c40f;">Kart Oyunu Dünyasına Xoş Gəlmisiniz!</h1>
+            <h2 style="color: white; margin-top: 10px;">Giriş</h2>
+        </header>
+
+        <form id="loginForm"> <div class="input-group">
+                <label for="gmail">Gmail:</label>
+                <input type="email" id="gmail" name="gmail" required placeholder="Nümunə@gmail.com">
+            </div>
+
+            <div class="input-group">
+                <label for="password">Parol:</label>
+                <input type="password" id="password" name="password" required placeholder="Parolunuzu daxil edin">
+            </div>
+
+            <button type="submit" class="btn primary-btn">
+                Giriş
+            </button>
+        </form>
+
+        <div class="signup-section">
+            <p>Hələ hesabınız yoxdur?</p>
+            <button id="signup-btn" class="btn secondary-btn"> Qeydiyyatdan Keç
+            </button>
+        </div>
+    </div>
+
+    <div class="signup-container hidden" id="signupContainer"> <button id="back-to-login" class="back-btn"> <i class="arrow left"></i> Geri
+        </button>
+        
+        <h2>Yeni Hesab Yarat</h2>
+        <form id="signupForm"> <div class="input-group">
+                <label for="regUsername">Oyuncu Adı:</label>
+                <input type="text" id="regUsername" name="regUsername" required placeholder="Unikal oyunçu adınızı daxil edin">
+            </div>
+            
+            <div class="input-group">
+                <label for="regEmail">Gmail:</label>
+                <input type="email" id="regEmail" name="regEmail" required placeholder="Gmail ünvanınız">
+            </div>
+            
+            <div class="input-group">
+                <label for="regPassword">Parol:</label>
+                <input type="password" id="regPassword" name="regPassword" required placeholder="Ən az 6 simvol">
+            </div>
+            
+            <button type="submit" class="btn verification-btn">
+                Gmail-ə Təsdiqləmə Göndər
+            </button>
+        </form>
+    </div>
+
+    <div class="game-lobby-container hidden" id="lobbyContainer"> 
+        <header class="lobby-header">
+            <div id="balanceDisplay">Balans: 0.00 AZN</div>
+            <button id="depositBtn" class="btn deposit-btn">Pul Qoy</button>
+            <button id="logoutBtn" class="btn logout-btn">Çıxış Et</button>
+        </header>
+        <h2 style="text-align: center; color: white; margin-top: 20px;">Oyun Masaları Otağı</h2>
+        <div id="tablesList" class="tables-list"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
